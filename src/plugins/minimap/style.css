@@ -1,0 +1,27 @@
+.vc-minimap {
+    height: 100%;
+    cursor: pointer;
+    background: var(--background-secondary-alt);
+    border-left: 1px solid var(--background-modifier-accent);
+    border-right: 1px solid var(--background-modifier-accent);
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.vc-minimap-left {
+    order: -1;
+}
+
+.vc-minimap-right {
+    order: 1;
+}
+
+/* Use a more specific selector to avoid interfering with other parts of the UI */
+div[class*="messagesWrapper"]:has(.vc-minimap) {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+div[class*="messagesWrapper"]:has(.vc-minimap) > [class*="scroller"] {
+    flex: 1 !important;
+}
