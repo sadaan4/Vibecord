@@ -1,0 +1,35 @@
+.vc-minimap-container {
+    height: 100%;
+    position: relative;
+    border-left: 1px solid var(--background-modifier-accent);
+    background: var(--background-secondary-alt);
+    flex-shrink: 0;
+    overflow: hidden;
+    user-select: none;
+    z-index: 10;
+}
+
+.vc-minimap-canvas {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+[class*="messagesWrapper"] {
+    display: flex;
+    flex-direction: row;
+}
+
+[class*="messagesWrapper"] > [class*="scroller"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.vc-minimap-container:hover {
+    background: var(--background-secondary);
+    transition: background 0.2s ease;
+}
+
+[class*="messagesWrapper"]:not(:has(.vc-minimap-container)) {
+    display: block;
+}
